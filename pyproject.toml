@@ -220,6 +220,16 @@ omit = [
 # This enables entry points (meaning: auto-created CLI scripts), plugin discovery,
 # and proper distribution metadata (meaning: standard package info used by tools).
 package = true
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.10.0",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2025.8.3",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.10.0/18b0e643-3855-440a-95b6-55b2ade4d396/6bfceb6c-76a7-4e1d-ae30-04a7e185fa2c/anyio-4.10.0-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2025.8.3/1fcf6901-7cb5-4ff8-8b8c-1693d959d28e/e2d8ece5-0829-43f1-b10e-6394a242de50/certifi-2025.8.3-py3-none-any.whl" }
 
 [tool.setuptools]
 packages = ["cookiecutter"]
